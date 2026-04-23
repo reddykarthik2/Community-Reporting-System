@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+{% for u in users %}
+<div class="card">
+{{u.username}} - {{u.role}}
+</div>
+{% endfor %}
+
+<h3>Orders</h3>
+
+{% for o in orders %}
+<div class="card">
+{{o.product_name}} - ₹{{o.total_price}}
+</div>
+{% endfor %}
+
+{% endblock %}

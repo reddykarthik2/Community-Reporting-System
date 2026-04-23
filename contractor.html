@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Contractor Panel</h2>
+
+<p>{{message}}</p>
+
+{% for p in products %}
+<div class="card">
+{{p.name}} - ₹{{p.price}} - Stock: {{p.stock}}
+
+<form method="post">
+<input name="quantity" placeholder="Quantity" required>
+<input type="hidden" name="product_id" value="{{p.id}}">
+<button>Buy</button>
+</form>
+
+</div>
+{% endfor %}
+
+<h3>Purchase History</h3>
+
+{% for o in orders %}
+<div class="card">
+{{o.product_name}} - {{o.quantity}} - ₹{{o.total_price}}
+</div>
+{% endfor %}
+
+{% endblock %}

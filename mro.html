@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>MRO Dashboard</h2>
+
+{% for c in complaints %}
+<div class="card">
+<b>{{c.issue}}</b><br>
+{{c.location}}<br>
+Status: {{c.status}}
+
+<iframe width="100%" height="150"
+src="https://www.google.com/maps?q={{c.location}}&output=embed"></iframe>
+
+<br>
+<a href="/approve/{{c.id}}">Approve</a>
+<a href="/complete/{{c.id}}">Complete</a>
+</div>
+{% endfor %}
+
+{% endblock %}

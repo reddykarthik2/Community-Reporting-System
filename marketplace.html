@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Marketplace</h2>
+
+<p>{{message}}</p>
+
+{% for p in products %}
+<div class="card">
+
+<h4>{{p.name}} - ₹{{p.price}}</h4>
+
+<form method="post">
+    <input type="number" name="quantity" placeholder="Enter quantity" required>
+    <input type="hidden" name="product_id" value="{{p.id}}">
+    <button>Buy</button>
+</form>
+
+<!-- SHOW MESSAGE ONLY FOR SELECTED PRODUCT -->
+{% if success_product_id == p.id %}
+<p style="color:lightgreen">{{message}}</p>
+{% endif %}
+
+</div>
+{% endfor %}
+
+<h3>Orders</h3>
+
+{% for o in orders %}
+<div class="card">
+{{o.product_name}} - {{o.quantity}} - ₹{{o.total_price}}
+</div>
+{% endfor %}
+
+{% endblock %}

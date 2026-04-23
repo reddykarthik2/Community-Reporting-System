@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Community</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h3>🌍 COMMUNITY REPORTING SYSTEM </h3>
+
+<a href="/citizen">Citizen</a>
+<a href="/mro">MRO</a>
+<a href="/vendor">Vendor</a>
+<a href="/marketplace">Marketplace</a>
+<a href="/admin">Admin</a>
+<a href="/contractor">Contractor</a>
+<a href="/public">Public Issues</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="content">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

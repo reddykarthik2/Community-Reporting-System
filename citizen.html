@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Report Issue</h2>
+
+<div class="card">
+<form method="post" enctype="multipart/form-data">
+
+<select name="issue">
+<option>Road</option>
+<option>Street Light</option>
+<option>Drainage</option>
+</select><br><br>
+
+<input name="location" placeholder="Location"><br><br>
+<input type="file" name="photo"><br><br>
+
+<button>Submit</button>
+
+</form>
+</div>
+
+{% endblock %}

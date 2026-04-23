@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Vendor Panel</h2>
+
+<div class="card">
+<form method="post">
+<input name="name" placeholder="Product"><br><br>
+<input name="price" placeholder="Price"><br><br>
+<input name="stock" placeholder="Stock"><br><br>
+
+<button>Add Product</button>
+</form>
+</div>
+
+{% for p in products %}
+<div class="card">
+{{p.name}} - ₹{{p.price}} - Stock: {{p.stock}}
+</div>
+{% endfor %}
+
+{% endblock %}
